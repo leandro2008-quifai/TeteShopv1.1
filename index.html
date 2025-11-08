@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyntra - Plataforma Teteshop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Inicial -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="logo-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <h2>Inicializando Teteshop</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Boas-Vindas -->
+    <div class="screen active" id="welcome">
+        <div class="welcome-container">
+            <div class="logo-container">
+                <div class="logo-main">
+                    <div class="logo-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Zyntra</h1>
+                        <div class="logo-tagline">TETESHOP</div>
+                    </div>
+                </div>
+                
+                <div class="platform-by">
+                    PLATAFORMA DE E-COMMERCE MOÇAMBIQUE
+                </div>
+            </div>
+
+            <div class="welcome-options">
+                <div class="option-card" onclick="zyntraSystem.showSection('auth')">
+                    <div class="option-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Criar Minha Loja</h3>
+                    <p>Tenha sua própria loja virtual</p>
+                    <button class="btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Começar Agora
+                    </button>
+                </div>
+
+                <div class="option-card" onclick="zyntraSystem.showSection('marketplace')">
+                    <div class="option-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Comprar Produtos</h3>
+                    <p>Explore lojas e compre produtos</p>
+                    <button class="btn-secondary">
+                        <i class="fas fa-shopping-bag"></i>
+                        Ver Produtos
+                    </button>
+                </div>
+
+                <div class="option-card" onclick="zyntraSystem.showSection('adminAuth')">
+                    <div class="option-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Área Administrativa</h3>
+                    <p>Painel de gestão da plataforma</p>
+                    <button class="btn-admin">
+                        <i class="fas fa-shield-alt"></i>
+                        Acesso Admin
+                    </button>
+                </div>
+            </div>
+
+            <div class="welcome-features">
+                <div class="feature-item">
+                    <i class="fas fa-robot"></i>
+                    <span>IA Avançada</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp Integrado</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics em Tempo Real</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>100% Responsivo</span>
+                </div>
+            </div>
+
+            <!-- Sobre o TeteShop -->
+            <div class="about-teteshop">
+                <div class="about-content">
+                    <div class="about-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Sobre o TeteShop</h3>
+                    </div>
+                    <div class="about-info">
+                        <p><strong>TeteShop</strong> - A primeira plataforma de e-commerce focada no desenvolvimento do comércio digital em Moçambique.</p>
+                        
+                        <div class="about-features">
+                            <div class="feature">
+                                <i class="fas fa-bullseye"></i>
+                                <div>
+                                    <h4>Missão</h4>
+                                    <p>Democratizar o comércio eletrónico em Moçambique, proporcionando ferramentas acessíveis para empreendedores e pequenos negócios.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <i class="fas fa-eye"></i>
+                                <div>
+                                    <h4>Visão</h4>
+                                    <p>Ser a principal plataforma de vendas online em Moçambique, impulsionando o crescimento do comércio digital no país.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <i class="fas fa-gem"></i>
+                                <div>
+                                    <h4>Valores</h4>
+                                    <p>Inovação, Confiança, Apoio ao Empreendedorismo, Qualidade e Compromisso com o Desenvolvimento Local.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info">
+                            <h4>Contacte-nos</h4>
+                            <p><i class="fab fa-whatsapp"></i> WhatsApp: +258869254538</p>
+                            <p><i class="fas fa-envelope"></i> Email: info@teteshop.co.mz</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Localização: Província de Tete, Moçambique</p>
+                        </div>
+
+                        <div class="copyright">
+                            <p>&copy; 2024 TeteShop - Plataforma de E-commerce Moçambique. Todos os direitos reservados.</p>
+                            <p>Desenvolvido com <i class="fas fa-heart"></i> para Moçambique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Autenticação -->
+    <div class="screen" id="auth">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button class="back-btn" onclick="zyntraSystem.showSection('welcome')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Criar Minha Loja Virtual</h2>
+            </div>
+
+            <div class="auth-form">
+                <div class="form-step active" id="step1">
+                    <div class="step-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Seus Dados Pessoais</h3>
+                    </div>
+
+                    <form id="createAccountForm">
+                        <div class="input-group">
+                            <label>
+                                <i class="fas fa-user"></i>
+                                Nome Completo
+                            </label>
+                            <input type="text" id="userName" placeholder="Seu nome completo" required>
+                            <small class="error-message" id="nameError"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label>
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input type="email" id="userEmail" placeholder="seu@email.com" required>
+                            <small class="error-message" id="emailError"></small>
+                        </div>
+
+                        <div class="input-group">
+                            <label>
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp
+                            </label>
+                            <input type="tel" id="userPhone" placeholder="84 123 4567" required>
+                            <small class="error-message" id="phoneError"></small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="createAccountBtn">
+                                <i class="fas fa-arrow-right"></i>
+                                Continuar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-step" id="step2">
+                    <div class="step-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Dados da Sua Loja</h3>
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-signature"></i>
+                            Nome da Loja
+                        </label>
+                        <input type="text" id="storeName" placeholder="Ex: Moda Elegante" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-tags"></i>
+                            Categoria
+                        </label>
+                        <select id="storeCategory" required>
+                            <option value="">Selecione a categoria</option>
+                            <option value="moda">Moda e Vestuário</option>
+                            <option value="eletronicos">Eletrónicos</option>
+                            <option value="cosmeticos">Cosméticos</option>
+                            <option value="casa">Casa e Decoração</option>
+                            <option value="comida">Comida e Bebidas</option>
+                            <option value="artesanato">Artesanato</option>
+                            <option value="servicos">Serviços</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-align-left"></i>
+                            Descrição da Loja
+                        </label>
+                        <textarea id="storeDescription" placeholder="Descreva sua loja..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="zyntraSystem.showStep(1)">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar
+                        </button>
+                        <button type="button" class="btn-primary" onclick="zyntraSystem.createStore()">
+                            <i class="fas fa-check"></i>
+                            Criar Loja
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marketplace -->
+    <div class="screen" id="marketplace">
+        <div class="marketplace-container">
+            <div class="marketplace-header">
+                <button class="back-btn" onclick="zyntraSystem.showSection('welcome')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <i class="fas fa-shopping-bag"></i>
+                    Marketplace Teteshop
+                </h2>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar produtos..." id="searchProducts">
+                </div>
+            </div>
+
+            <div class="stores-grid" id="storesGrid">
+                <!-- Lojas serão carregadas aqui -->
+            </div>
+
+            <div class="products-section">
+                <h3>
+                    <i class="fas fa-star"></i>
+                    Produtos em Destaque
+                </h3>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Produtos serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área do Cliente -->
+    <div class="screen" id="clientArea">
+        <div class="client-container">
+            <div class="client-sidebar">
+                <div class="client-profile">
+                    <div class="client-avatar">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 id="clientStoreName">Minha Loja</h3>
+                    <p id="clientEmail">user@email.com</p>
+                </div>
+
+                <nav class="client-nav">
+                    <a href="#" class="nav-item active" onclick="zyntraSystem.showClientSection('dashboard')">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showClientSection('products')">
+                        <i class="fas fa-box"></i>
+                        Produtos
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showClientSection('orders')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Pedidos
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showClientSection('customers')">
+                        <i class="fas fa-users"></i>
+                        Clientes
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showClientSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        Configurações
+                    </a>
+                </nav>
+
+                <button class="logout-btn" onclick="zyntraSystem.logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sair
+                </button>
+            </div>
+
+            <div class="client-content">
+                <!-- Dashboard -->
+                <div class="client-section active" id="clientDashboard">
+                    <div class="section-header">
+                        <h2>
+                            <i class="fas fa-chart-line"></i>
+                            Dashboard da Loja
+                        </h2>
+                        <p>Visão geral do seu desempenho</p>
+                    </div>
+
+                    <!-- Banner de Planos será inserido aqui via JavaScript -->
+                    <div id="pricingBannerPlaceholder"></div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>0</h3>
+                                <p>Vendas Hoje</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>0</h3>
+                                <p>Visualizações</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>0</h3>
+                                <p>Produtos</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>MT 0</h3>
+                                <p>Faturamento</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Ações Rápidas</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="zyntraSystem.showClientSection('products')">
+                                <i class="fas fa-plus"></i>
+                                Adicionar Produto
+                            </button>
+                            <button class="action-btn" onclick="zyntraSystem.customizeStore()">
+                                <i class="fas fa-palette"></i>
+                                Personalizar Loja
+                            </button>
+                            <button class="action-btn" onclick="zyntraSystem.viewReports()">
+                                <i class="fas fa-chart-bar"></i>
+                                Ver Relatórios
+                            </button>
+                            <button class="action-btn" onclick="zyntraSystem.setupWhatsApp()">
+                                <i class="fab fa-whatsapp"></i>
+                                Configurar WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produtos -->
+                <div class="client-section" id="clientProducts">
+                    <div class="section-header">
+                        <h2>
+                            <i class="fas fa-box"></i>
+                            Gestão de Produtos
+                        </h2>
+                        <button class="btn-primary" onclick="zyntraSystem.showAddProductModal()">
+                            <i class="fas fa-plus"></i>
+                            Novo Produto
+                        </button>
+                    </div>
+                    <div class="products-list" id="clientProductsList">
+                        <!-- Produtos da loja serão listados aqui -->
+                    </div>
+                </div>
+
+                <!-- Pedidos -->
+                <div class="client-section" id="clientOrders">
+                    <div class="section-header">
+                        <h2>
+                            <i class="fas fa-shopping-cart"></i>
+                            Gestão de Pedidos
+                        </h2>
+                    </div>
+                    <div class="orders-list" id="clientOrdersList">
+                        <!-- Pedidos serão carregados aqui -->
+                    </div>
+                </div>
+
+                <!-- Clientes -->
+                <div class="client-section" id="clientCustomers">
+                    <div class="section-header">
+                        <h2>
+                            <i class="fas fa-users"></i>
+                            Gestão de Clientes
+                        </h2>
+                    </div>
+                    <div class="customers-list" id="clientCustomersList">
+                        <!-- Clientes serão carregados aqui -->
+                    </div>
+                </div>
+
+                <!-- Configurações -->
+                <div class="client-section" id="clientSettings">
+                    <div class="section-header">
+                        <h2>
+                            <i class="fas fa-cog"></i>
+                            Configurações da Loja
+                        </h2>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <i class="fas fa-store"></i>
+                            <h4>Informações da Loja</h4>
+                            <p>Gerencie nome, descrição e categoria</p>
+                            <button class="btn-secondary" onclick="zyntraSystem.editStoreInfo()">Configurar</button>
+                        </div>
+                        <div class="setting-card">
+                            <i class="fab fa-whatsapp"></i>
+                            <h4>Integração WhatsApp</h4>
+                            <p>Configure notificações de pedidos</p>
+                            <button class="btn-secondary" onclick="zyntraSystem.setupWhatsApp()">Configurar</button>
+                        </div>
+                        <div class="setting-card">
+                            <i class="fas fa-palette"></i>
+                            <h4>Aparência</h4>
+                            <p>Personalize cores e layout</p>
+                            <button class="btn-secondary" onclick="zyntraSystem.customizeStore()">Personalizar</button>
+                        </div>
+                        <div class="setting-card">
+                            <i class="fas fa-chart-bar"></i>
+                            <h4>Relatórios</h4>
+                            <p>Relatórios de vendas e analytics</p>
+                            <button class="btn-secondary" onclick="zyntraSystem.viewReports()">Ver Relatórios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Painel Administrativo -->
+    <div class="screen" id="adminPanel">
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Administrador</h3>
+                    <p>Super Admin</p>
+                </div>
+
+                <nav class="admin-nav">
+                    <a href="#" class="nav-item active" onclick="zyntraSystem.showAdminSection('overview')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Overview
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showAdminSection('stores')">
+                        <i class="fas fa-store"></i>
+                        Lojas
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showAdminSection('users')">
+                        <i class="fas fa-users"></i>
+                        Usuários
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showAdminSection('products')">
+                        <i class="fas fa-box"></i>
+                        Produtos
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showAdminSection('finance')">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Financeiro
+                    </a>
+                    <a href="#" class="nav-item" onclick="zyntraSystem.showAdminSection('settings')">
+                        <i class="fas fa-cogs"></i>
+                        Configurações
+                    </a>
+                </nav>
+
+                <button class="logout-btn" onclick="zyntraSystem.logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sair
+                </button>
+            </div>
+
+            <div class="admin-content">
+                <!-- Overview Admin -->
+                <div class="admin-section active" id="adminOverview">
+                    <!-- Será carregado dinamicamente -->
+                </div>
+
+                <!-- Gestão de Lojas -->
+                <div class="admin-section" id="adminStores">
+                    <!-- Será carregado dinamicamente -->
+                </div>
+
+                <!-- Gestão de Usuários -->
+                <div class="admin-section" id="adminUsers">
+                    <!-- Será carregado dinamicamente -->
+                </div>
+
+                <!-- Gestão de Produtos -->
+                <div class="admin-section" id="adminProducts">
+                    <!-- Será carregado dinamicamente -->
+                </div>
+
+                <!-- Financeiro -->
+                <div class="admin-section" id="adminFinance">
+                    <!-- Será carregado dinamicamente -->
+                </div>
+
+                <!-- Configurações Admin -->
+                <div class="admin-section" id="adminSettings">
+                    <!-- Será carregado dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Autenticação Admin -->
+    <div class="screen" id="adminAuth">
+        <div class="admin-auth-container">
+            <div class="auth-header">
+                <button class="back-btn" onclick="zyntraSystem.showSection('welcome')">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>
+                    <i class="fas fa-shield-alt"></i>
+                    Acesso Administrativo
+                </h2>
+            </div>
+
+            <div class="admin-auth-form">
+                <div class="input-group">
+                    <label>
+                        <i class="fas fa-envelope"></i>
+                        Email Administrativo
+                    </label>
+                    <input type="email" id="adminEmail" placeholder="admin@zyntra.co.mz" value="admin@zyntra.co.mz">
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        <i class="fas fa-lock"></i>
+                        Senha
+                    </label>
+                    <input type="password" id="adminPassword" placeholder="Sua senha" value="admin123">
+                </div>
+
+                <button class="btn-admin" onclick="zyntraSystem.adminLogin()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Acessar Painel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Produto -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-plus"></i>
+                    Adicionar Produto
+                </h3>
+                <button class="modal-close" onclick="zyntraSystem.closeModal('addProductModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm">
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-tag"></i>
+                            Nome do Produto
+                        </label>
+                        <input type="text" id="productName" required placeholder="Ex: Camiseta Azul">
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-money-bill-wave"></i>
+                            Preço (MT)
+                        </label>
+                        <input type="number" id="productPrice" required placeholder="Ex: 500" min="0" step="0.01">
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-align-left"></i>
+                            Descrição
+                        </label>
+                        <textarea id="productDescription" rows="3" placeholder="Descreva o produto..."></textarea>
+                    </div>
+
+                    <!-- Upload de Imagem Melhorado -->
+                    <div class="input-group">
+                        <label>
+                            <i class="fas fa-images"></i>
+                            Imagens do Produto
+                        </label>
+                        <input type="file" id="productImage" accept="image/*" multiple>
+                        <small>Arraste e solte ou clique para selecionar imagens (Máx. 5 imagens, 5MB cada)</small>
+                    </div>
+
+                    <div id="imagePreview"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="zyntraSystem.closeModal('addProductModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Adicionar Produto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Informações da Loja -->
+    <div class="modal" id="editStoreModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-edit"></i>
+                    Editar Informações da Loja
+                </h3>
+                <button class="modal-close" onclick="zyntraSystem.closeModal('editStoreModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editStoreForm">
+                    <div class="input-group">
+                        <label>Nome da Loja</label>
+                        <input type="text" id="editStoreName" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Categoria</label>
+                        <select id="editStoreCategory" required>
+                            <option value="">Selecione a categoria</option>
+                            <option value="moda">Moda e Vestuário</option>
+                            <option value="eletronicos">Eletrónicos</option>
+                            <option value="cosmeticos">Cosméticos</option>
+                            <option value="casa">Casa e Decoração</option>
+                            <option value="comida">Comida e Bebidas</option>
+                            <option value="artesanato">Artesanato</option>
+                            <option value="servicos">Serviços</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Descrição da Loja</label>
+                        <textarea id="editStoreDescription" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="zyntraSystem.closeModal('editStoreModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Configurar WhatsApp -->
+    <div class="modal" id="whatsappModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fab fa-whatsapp"></i>
+                    Configurar WhatsApp
+                </h3>
+                <button class="modal-close" onclick="zyntraSystem.closeModal('whatsappModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="whatsapp-settings">
+                    <h4><i class="fab fa-whatsapp"></i> Integração WhatsApp</h4>
+                    <p>Configure seu WhatsApp para receber pedidos diretamente dos clientes.</p>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-phone"></i> Número do WhatsApp</label>
+                        <input type="tel" id="whatsappConfigNumber" placeholder="84 123 4567" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-comment"></i> Mensagem Automática</label>
+                        <textarea id="whatsappAutoMessage" rows="3" placeholder="Mensagem que os clientes receberão ao contactar..."></textarea>
+                    </div>
+                    
+                    <div class="whatsapp-test-buttons">
+                        <button class="btn-secondary" onclick="zyntraSystem.testWhatsAppConfig()">
+                            <i class="fas fa-test"></i> Testar
+                        </button>
+                        <button class="btn-primary" onclick="zyntraSystem.saveWhatsAppConfig()">
+                            <i class="fas fa-save"></i> Salvar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Visualizar Relatórios -->
+    <div class="modal" id="reportsModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-chart-bar"></i>
+                    Relatórios da Loja
+                </h3>
+                <button class="modal-close" onclick="zyntraSystem.closeModal('reportsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="report-options">
+                    <button class="btn-secondary" onclick="zyntraSystem.generateSalesReport()">
+                        <i class="fas fa-shopping-cart"></i> Relatório de Vendas
+                    </button>
+                    <button class="btn-secondary" onclick="zyntraSystem.generateProductsReport()">
+                        <i class="fas fa-box"></i> Relatório de Produtos
+                    </button>
+                    <button class="btn-secondary" onclick="zyntraSystem.generateCustomersReport()">
+                        <i class="fas fa-users"></i> Relatório de Clientes
+                    </button>
+                </div>
+                <div id="reportContent" class="report-content">
+                    <p>Selecione um tipo de relatório para gerar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes do Produto -->
+    <div class="modal" id="productDetailModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-box"></i>
+                    Detalhes do Produto
+                </h3>
+                <button class="modal-close" onclick="zyntraSystem.closeModal('productDetailModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="productDetailContent">
+                    <!-- Conteúdo será carregado dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes da Loja (Admin) -->
+    <div class="modal" id="storeDetailModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-store"></i>
+                    Detalhes da Loja
+                </h3>
+                <button class="modal-close" onclick="zyntraSystem.closeModal('storeDetailModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="storeDetailContent">
+                    <!-- Conteúdo será carregado dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de Notificações -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Carregando...</p>
+    </div>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <div class="whatsapp-floating">
+        <a href="https://wa.me/258869254538?text=Olá! Preciso de ajuda com a plataforma TeteShop." target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
